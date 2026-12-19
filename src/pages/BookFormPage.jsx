@@ -78,11 +78,9 @@ export default function BookFormPage() {
     const body = new FormData();
     Object.entries(form).forEach(([key, value]) => body.append(key, value));
     if (cover) body.append("cover", cover);
-    if (isEdit) body.append("_method", "PATCH");
-
     try {
       const data = await apiRequest(isEdit ? `/books/${id}` : "/books", {
-        method: "POST",
+        method: isEdit ? "PATCH" : "POST",
         body,
       });
       navigate(`/books/${data?.id || data?.data?.id || id}`);
@@ -123,7 +121,7 @@ export default function BookFormPage() {
             className="w-full rounded-lg border border-gray-300 p-2.5 text-sm dark:border-gray-600 dark:bg-gray-700" />
           {preview && <img src={preview} alt="Pratinjau sampul" className="mt-4 h-56 w-full rounded-lg object-contain bg-gray-100" />}
           {isEdit && !preview && (
-            <img src={`${import.meta.env.VITE_API_URL || "http://localhost:8000/api"}/books/${id}/cover`} alt="Sampul saat ini"
+            <img src={`${import.meta.env.VITE_API_URL || "http://localhost:3000/api"}/books/${id}/cover`} alt="Sampul saat ini"
               className="mt-4 h-56 w-full rounded-lg object-contain bg-gray-100"
               onError={(event) => { event.currentTarget.style.display = "none"; }} />
           )}

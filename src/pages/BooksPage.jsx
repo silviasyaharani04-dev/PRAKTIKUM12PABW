@@ -45,7 +45,7 @@ export default function BooksPage() {
             <article key={book.id} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
               <div className="h-44 bg-gray-100 dark:bg-gray-700">
                 <img
-                  src={`${import.meta.env.VITE_API_URL || "http://localhost:8000/api"}/books/${book.id}/cover`}
+                  src={`${import.meta.env.VITE_API_URL || "http://localhost:3000/api"}/books/${book.id}/cover`}
                   alt={book.title}
                   className="h-full w-full object-cover"
                   onError={(event) => { event.currentTarget.style.display = "none"; }}

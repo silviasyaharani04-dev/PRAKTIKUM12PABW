@@ -52,7 +52,7 @@ export default function BookDetailPage() {
       {book && (
         <div className="mt-5 grid gap-8 rounded-2xl border border-gray-200 bg-white p-6 md:grid-cols-[300px_1fr] dark:border-gray-700 dark:bg-gray-800">
           <img
-            src={`${import.meta.env.VITE_API_URL || "http://localhost:8000/api"}/books/${id}/cover`}
+            src={`${import.meta.env.VITE_API_URL || "http://localhost:3000/api"}/books/${id}/cover`}
             alt={book.title}
             className="h-96 w-full rounded-xl bg-gray-100 object-cover"
             onError={(event) => { event.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Crect width='100%25' height='100%25' fill='%23e5e7eb'/%3E%3C/svg%3E"; }}

@@ -26,11 +26,11 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
-  // Memeriksa token ke GET /auth/me setiap kali token berubah
+  // Memeriksa token ke GET /me setiap kali token berubah
   useEffect(() => {
     if (!token) return;
 
-    apiRequest("/auth/me")
+    apiRequest("/me")
       .then((me) => {
         const userData = me?.user || me;
         localStorage.setItem("user", JSON.stringify(userData));
@@ -54,8 +54,7 @@ function login(accessToken, userData) {
 
   async function logout() {
     try {
-      // Menghapus token Sanctum di database melalui POST /auth/logout
-      await apiRequest("/auth/logout", { method: "POST" });
+      await apiRequest("/logout", { method: "POST" });
     } catch {
       // Sesi lokal tetap dihapus walaupun request logout gagal
     } finally {

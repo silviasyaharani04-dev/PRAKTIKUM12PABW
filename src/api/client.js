@@ -1,5 +1,5 @@
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+  import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 export async function apiRequest(path, options = {}) {
   const token = localStorage.getItem("access_token"); // ambil token dr browser
@@ -28,7 +28,7 @@ export async function apiRequest(path, options = {}) {
   } catch {
     // Ditangkap jika server mati atau tidak ada koneksi jaringan
     throw new Error(
-      "Tidak dapat terhubung ke server. Pastikan backend Laravel (php artisan serve) sedang berjalan.",
+      "Tidak dapat terhubung ke server. Pastikan backend NestJS (npm run start) sedang berjalan.",
     );
   }
 

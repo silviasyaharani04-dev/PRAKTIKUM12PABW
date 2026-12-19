@@ -24,7 +24,7 @@ export default function LoginPage() {
     setSubmitting(true);
 
     try {
-      const data = await apiRequest("/auth/login", {
+      const data = await apiRequest("/login", {
         method: "POST",
         body: JSON.stringify(form),
       });

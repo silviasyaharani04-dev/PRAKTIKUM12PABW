@@ -26,7 +26,7 @@ export default function RegisterPage() {
     setSubmitting(true);
 
     try {
-      await apiRequest("/auth/register", {
+      await apiRequest("/register", {
         method: "POST",
         body: JSON.stringify(form),
       });
